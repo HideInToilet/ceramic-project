@@ -217,6 +217,10 @@ def check_stale_urls_and_forbidden_paths(
         r"github\.com[:/](?:" + "|".join(re.escape(o) for o in policy.banned_owners) + r")/",
         re.IGNORECASE,
     )
+    stale_baseline_re = re.compile(
+        r"(?:step[\s_-]*113100|" + re.escape(policy.stale_checkpoint_sha256) + r")",
+        re.IGNORECASE,
+    )
     forbidden_dirs = set(policy.forbidden_tracked_dirs)
     lfs_allowed = {f"{policy.package_dir}/{rel}" for rel in policy.lfs_model_relpaths}
 
@@ -242,6 +246,11 @@ def check_stale_urls_and_forbidden_paths(
             text = full.read_text(encoding="utf-8-sig", errors="replace")
             if banned_owner_re.search(text):
                 violations.append(Violation("LINT-03", rel, "contains deprecated GitHub owner URL (use HideInToilet)"))
+            if not rel.startswith(("tools/repo_policy/", "tests/")):
+                if stale_baseline_re.search(text):
+                    violations.append(
+                        Violation("LINT-03", rel, "references superseded step 113100 baseline; keep only step114750")
+                    )
             if not rel.startswith("tests/"):
                 for label, pat in SECRET_PATTERNS:
                     if pat.search(text):

@@ -45,17 +45,28 @@ class RepoPolicyTests(unittest.TestCase):
         violations = run_all_checks(REPO_ROOT, strict_docs=True)
         self.assertEqual(violations, [], "\n".join(v.format() for v in violations))
 
-    def test_detects_stale_owner_and_planning_dir(self) -> None:
+    def test_detects_stale_owner_and_legacy_baselines(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             stale_owner = "lylei" + "5"
-            (root / "README.md").write_text(f"https://github.com/{stale_owner}/ceramic-project.git\n", encoding="utf-8")
+            stale_step = "step" + "113100"
+            (root / "README.md").write_text(
+                f"https://github.com/{stale_owner}/ceramic-project.git {stale_step}\n",
+                encoding="utf-8",
+            )
             (root / ".planning").mkdir()
             (root / ".planning/STATE.md").write_text("stale\n", encoding="utf-8")
-            violations = check_stale_urls_and_forbidden_paths(root, ["README.md", ".planning/STATE.md"])
+            (root / "cloudfunctions").mkdir()
+            (root / "cloudfunctions/index.js").write_text("legacy\n", encoding="utf-8")
+            (root / "comparison_exports").mkdir()
+            (root / "comparison_exports/README.md").write_text("legacy\n", encoding="utf-8")
+            violations = check_stale_urls_and_forbidden_paths(
+                root,
+                ["README.md", ".planning/STATE.md", "cloudfunctions/index.js", "comparison_exports/README.md"],
+            )
             rules = {v.rule for v in violations}
-            self.assertIn("LINT-03", rules)
-            self.assertEqual(len(violations), 2)
+            self.assertEqual(rules, {"LINT-03"})
+            self.assertEqual(len(violations), 5)
 
     def test_detects_broken_markdown_link(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

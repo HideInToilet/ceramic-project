@@ -51,10 +51,9 @@ CloudRun 使用可信的微信私有网关接入，并保持公网及 VPC 入口
 
 ## 目录
 
-- `deployment_artifacts/wechat_cloudrun/`：step114750 完整服务。
-- `cloudfunctions/`：CloudBase 解码及配置相关源码。
-- `comparison_exports/`：既有实验摘要与验证报告。
+- `deployment_artifacts/wechat_cloudrun/`：step114750 完整服务（API、CloudRun 入口、异步图片任务、TrustMark 源码、Dockerfile、36 文件校验清单及 LFS 模型文件）。
+- `deployment_artifacts/README.md`：容器部署、私有网关鉴权与异步任务说明。
+- `57BIT_RETAINED_STATE.md`、`NEW_CHAT_HANDOFF.md`：当前服务状态与维护入口。
 - `tools/repo_policy/`、`tests/`：仓库策略校验与 57-bit 编解码单元测试。
-- `NEW_CHAT_HANDOFF.md`：服务维护入口。
 
 TrustMark 许可随服务保存在 `TRUSTMARK_LICENSE.txt`。凭据、私钥、环境变量文件和用户图片保存在部署环境中。

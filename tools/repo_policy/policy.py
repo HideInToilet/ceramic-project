@@ -41,6 +41,8 @@ class CeramicRepoPolicy:
     max_agents_md_bytes: int = 1500
     forbidden_tracked_dirs: tuple[str, ...] = (
         ".planning",
+        "cloudfunctions",
+        "comparison_exports",
         ".playwright-cli",
         "credentials",
         "secrets",
