@@ -24,7 +24,7 @@
 
 ```bash
 git lfs install
-git clone https://github.com/lylei5/ceramic-project.git
+git clone https://github.com/HideInToilet/ceramic-project.git
 cd ceramic-project
 git lfs pull
 python deployment_artifacts/wechat_cloudrun/verify_package.py
@@ -53,7 +53,8 @@ CloudRun 使用可信的微信私有网关接入，并保持公网及 VPC 入口
 
 - `deployment_artifacts/wechat_cloudrun/`：step114750 完整服务。
 - `cloudfunctions/`：CloudBase 解码及配置相关源码。
-- `comparison_exports/`、`.planning/`：既有实验报告和规划资料。
+- `comparison_exports/`：既有实验摘要与验证报告。
+- `tools/repo_policy/`、`tests/`：仓库策略校验与 57-bit 编解码单元测试。
 - `NEW_CHAT_HANDOFF.md`：服务维护入口。
 
 TrustMark 许可随服务保存在 `TRUSTMARK_LICENSE.txt`。凭据、私钥、环境变量文件和用户图片保存在部署环境中。

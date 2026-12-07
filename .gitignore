@@ -2,6 +2,8 @@
 /tmp/
 /comparison_exports/
 /outputs/
+/output/
+/.playwright-cli/
 /pilot_smoke_local/
 /target_single_logo_smoke/
 /.compare_tmp/
